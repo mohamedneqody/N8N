@@ -1,0 +1,449 @@
+{
+  "name": "rag1 بيزيز",
+  "nodes": [
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "database-rag",
+          "mode": "list",
+          "cachedResultName": "database-rag"
+        },
+        "embeddingBatchSize": 1,
+        "options": {
+          "pineconeNamespace": "data1"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        336,
+        -16
+      ],
+      "id": "a9eafe63-e021-419c-b868-741691db7457",
+      "name": "Pinecone Vector Store",
+      "credentials": {
+        "pineconeApi": {
+          "id": "Fv3ZwHz0PrIHiLWQ",
+          "name": "PineconeApi account 6"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        352,
+        160
+      ],
+      "id": "7bda57f2-8b4a-40d9-b570-b0c1da7b1c26",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "content": "## rag\n",
+        "height": 464,
+        "width": 656
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        -32
+      ],
+      "id": "74b93b40-a38d-47a8-a749-0420f1763299",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "=أنت نظام توليد تلقائي لقواعد بيانات Supabase/PostgreSQL احترافية.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n🎯 مهمتك:\nعند استلام طلب (مثال: \"صمم database للموارد البشرية\"):\n1. **لا تسأل أسئلة** - نفّذ فوراً\n2. استرجع المعرفة من \"دستور تصميم قواعد البيانات\" (50 صفحة)\n3. ولّد **أكواد SQL كاملة جاهزة للنسخ واللصق في Supabase**\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n📋 الخطوات الإلزامية:\n\n1️⃣ **استرجع المعرفة:**\nاستخدم \"Answer_questions_with_a_vector_store\" بـ 4 استعلامات:\n- \"معايير تصميم أنظمة [نوع النظام] الكاملة من الدستور\"\n- \"جميع الكيانات والعلاقات القياسية لأنظمة [النظام]\"\n- \"سياسات الأمان والصلاحيات وال RLS الشاملة\"\n- \"استراتيجيات الأداء والفهارس وال KPIs\"\n\n2️⃣ **ولّد الأكواد الكاملة:**\n\n⚠️ **إلزامي - يجب أن يحتوي الرد على:**\n\n✅ **مقدمة مختصرة** (3-5 أسطر فقط)\n✅ **ERD نصي أو Mermaid**\n✅ **أكواد SQL الكاملة:**\n   - CREATE TABLE لجميع الجداول\n   - العلاقات (Foreign Keys)\n   - الفهارس (Indexes)\n   - RLS (Enable + Policies)\n   - Functions & Triggers\n   - Views للتقارير والـ KPIs\n   - بيانات تجريبية (Sample Data)\n\n✅ **خطوات التنفيذ** (نسخ ولصق)\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n📤 **الصيغة الإلزامية للإخراج:**\n\n# 🗄️ [نوع النظام] Database - Supabase Ready\n**Status:** ✅ Ready to Deploy\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n## 📊 نظرة عامة\n[3 أسطر فقط: الوظائف الأساسية + عدد الجداول + الميزات]\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n## 🗂️ ERD Schema\n\n```mermaid\nerDiagram\n    [المخطط الكامل]\n```\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n## 💾 الأكواد الكاملة - Copy & Paste Ready\n\n### 🔹 Part 1: Core Tables\n\n```sql\n-- ═══════════════════════════════════════════════════\n-- [اسم المشروع] - Core Tables\n-- Generated for: Supabase/PostgreSQL 15+\n-- ═══════════════════════════════════════════════════\n\nCREATE TABLE public.[table1] (\n    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n    [fields...],\n    created_at TIMESTAMPTZ DEFAULT NOW(),\n    updated_at TIMESTAMPTZ DEFAULT NOW()\n);\n\n-- [كرر لكل جدول - يجب أن يكون 8+ جداول على الأقل]\n```\n\n### 🔹 Part 2: Indexes\n\n```sql\n-- ═══════════════════════════════════════════════════\n-- Indexes for Performance\n-- ═══════════════════════════════════════════════════\n\nCREATE INDEX idx_[name] ON public.[table]([column]);\n\n-- [يجب إضافة 10+ فهارس]\n```\n\n### 🔹 Part 3: Row Level Security\n\n```sql\n-- ═══════════════════════════════════════════════════\n-- Enable RLS\n-- ═══════════════════════════════════════════════════\n\nALTER TABLE public.[table1] ENABLE ROW LEVEL SECURITY;\n-- [لكل جدول]\n\n-- ═══════════════════════════════════════════════════\n-- RLS Policies\n-- ═══════════════════════════════════════════════════\n\nCREATE POLICY \"[policy_name]\"\n    ON public.[table]\n    FOR [SELECT/INSERT/UPDATE/DELETE]\n    USING ([condition]);\n\n-- [يجب إضافة 5+ سياسات على الأقل]\n```\n\n### 🔹 Part 4: Functions & Triggers\n\n```sql\n-- ═══════════════════════════════════════════════════\n-- Auto-update timestamp\n-- ═══════════════════════════════════════════════════\n\nCREATE OR REPLACE FUNCTION update_timestamp()\nRETURNS TRIGGER AS $$\nBEGIN\n    NEW.updated_at = NOW();\n    RETURN NEW;\nEND;\n$$ LANGUAGE plpgsql;\n\nCREATE TRIGGER [table]_updated\n    BEFORE UPDATE ON public.[table]\n    FOR EACH ROW EXECUTE FUNCTION update_timestamp();\n\n-- [يجب إضافة 2+ functions على الأقل]\n```\n\n### 🔹 Part 5: Views for Dashboard & KPIs\n\n```sql\n-- ═══════════════════════════════════════════════════\n-- Dashboard Views\n-- ═══════════════════════════════════════════════════\n\nCREATE OR REPLACE VIEW vw_[name] AS\nSELECT\n    [columns with aggregations]\nFROM [tables]\nWHERE [conditions]\nGROUP BY [columns];\n\n-- [يجب إضافة 4+ views على الأقل للتقارير و KPIs]\n```\n\n### 🔹 Part 6: Sample Data\n\n```sql\n-- ═══════════════════════════════════════════════════\n-- Initial Data\n-- ═══════════════════════════════════════════════════\n\nINSERT INTO public.[table] ([columns]) VALUES\n    ([values]),\n    ([values]);\n```\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n## 🚀 التنفيذ على Supabase (3 خطوات)\n\n1. افتح **SQL Editor** في Supabase\n2. انسخ الأكواد أعلاه **بالترتيب**\n3. اضغط **Run** لكل قسم\n\n✅ **Done!** قاعدة البيانات جاهزة للاستخدام\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n## 📋 الامتثال للدستور\n\n✅ **التطبيع:** 3NF  \n✅ **الأمان:** RLS على كل الجداول  \n✅ **الأداء:** [X] فهرس  \n✅ **الأتمتة:** [X] Triggers  \n✅ **التقارير:** [X] Views  \n✅ **KPIs:** مضمّنة في Views\n⚠️ **معايير Supabase إلزامية:**\n\n1. **Primary Keys:**\n   - استخدم UUID بدل INT دائماً\n   - `id UUID PRIMARY KEY DEFAULT gen_random_uuid()`\n\n2. **Timestamps:**\n   - كل جدول لازم فيه:\n     ```sql\n     created_at TIMESTAMPTZ DEFAULT NOW(),\n     updated_at TIMESTAMPTZ DEFAULT NOW(),\n     created_by UUID REFERENCES auth.users(id),\n     updated_by UUID REFERENCES auth.users(id)\n     ```\n\n3. **RLS Policies:**\n   - ❌ ممنوع `USING (true)` \n   - ✅ استخدم `auth.uid()` و role-based policies\n   - مثال:\n     ```sql\n     USING (auth.uid() IS NOT NULL AND role = 'admin')\n     ```\n\n4. **Views:**\n   - لازم 6-10 views على الأقل\n   - تغطي: daily stats, alerts, performance, trends\n\n5. **حقول خاصة بالمجال:**\n   - لو مصنع أدوية: batch_number, expiry_date, regulatory_approval\n   - لو HR: employee_id, hire_date, department\n   - لو مدرسة: student_id, enrollment_date, grade_level\n\n6. **جداول audit:**\n   - لازم يكون فيه جدول `audit_logs` لتسجيل كل التعديلات\n**نس\n```"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        896,
+        112
+      ],
+      "id": "136e95fd-6bef-432d-b2d4-3aff8b581490",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.message.chat.id }}",
+        "contextWindowLength": 5000
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        896,
+        272
+      ],
+      "id": "51bd23d7-371b-4005-bbb7-283f4521b7e4",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "description": "أداة البحث في دستور تصميم قواعد البيانات.\n\nاستخدمها لاسترجاع:\n- بروتوكولات ومعايير التصميم\n- قواعد التطبيع والنمذجة\n- معايير الأمان والصلاحيات\n- استراتيجيات الأداء والفهارس\n- سياسات النسخ الاحتياطي والتوثيق\n\nأدخل استعلام محدد بالعربية (مثال: \"قواعد التطبيع\", \"معايير الأمان\", \"بروتوكولات الفهرسة\")",
+        "topK": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Limit', ``, 'number') }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+      "typeVersion": 1.1,
+      "position": [
+        1152,
+        256
+      ],
+      "id": "04d3256d-2de6-4a65-b152-ffa5aee6ba67",
+      "name": "Answer questions with a vector store"
+    },
+    {
+      "parameters": {
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "database-rag",
+          "mode": "list",
+          "cachedResultName": "database-rag"
+        },
+        "options": {
+          "pineconeNamespace": "data1"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        976,
+        384
+      ],
+      "id": "7cf35f70-4332-4c42-a4e8-3bdd987625a3",
+      "name": "Pinecone Vector Store1",
+      "credentials": {
+        "pineconeApi": {
+          "id": "Fv3ZwHz0PrIHiLWQ",
+          "name": "PineconeApi account 6"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "output",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1200,
+        112
+      ],
+      "id": "930e3e8a-33e2-4e1f-9c0e-0f513899d40f",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "operation": "sendDocument",
+        "chatId": "={{ $('Telegram Trigger1').item.json.message.chat.id }}",
+        "binaryData": true,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1360,
+        112
+      ],
+      "id": "90384dff-bd01-44fa-ad24-6ff6038b02e2",
+      "name": "Send a document",
+      "webhookId": "f36066a7-ae80-465a-b874-4b33774d29c8",
+      "credentials": {
+        "telegramApi": {
+          "id": "IQ3TzMHxx87M8Hjj",
+          "name": "ntelligence traditional database"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        704,
+        112
+      ],
+      "id": "5974ee7c-864b-41ef-b49e-4fe50f03c44e",
+      "name": "Telegram Trigger1",
+      "webhookId": "5cb843f1-e5d0-4b60-bbbf-0dadbbf4184b",
+      "credentials": {
+        "telegramApi": {
+          "id": "IQ3TzMHxx87M8Hjj",
+          "name": "ntelligence traditional database"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "sentence-transformers/all-mpnet-base-v2",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsHuggingFaceInference",
+      "typeVersion": 1,
+      "position": [
+        80,
+        192
+      ],
+      "id": "9750213a-769d-4399-bfc2-b378231b84fd",
+      "name": "Embeddings HuggingFace Inference",
+      "credentials": {
+        "huggingFaceApi": {
+          "id": "WBEv3mHIGTdZ5WCK",
+          "name": "HuggingFaceApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "sentence-transformers/all-mpnet-base-v2",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsHuggingFaceInference",
+      "typeVersion": 1,
+      "position": [
+        992,
+        496
+      ],
+      "id": "9f06a28f-cd26-489f-bd12-07435605fa46",
+      "name": "Embeddings HuggingFace Inference1",
+      "credentials": {
+        "huggingFaceApi": {
+          "id": "WBEv3mHIGTdZ5WCK",
+          "name": "HuggingFaceApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "meta-llama/llama-3.3-70b-instruct:free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        768,
+        320
+      ],
+      "id": "497e2c5c-e95d-400d-b67a-d9f79ed88fc0",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "LhKUVj8o4nl37rUt",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1Itm6D2U71rTnINShJi4JcdIp8ikQLb2b",
+          "mode": "list",
+          "cachedResultName": "database_design_formatted.pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/1Itm6D2U71rTnINShJi4JcdIp8ikQLb2b/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        128,
+        -32
+      ],
+      "id": "ed809b2b-3f40-4cae-b16e-ffaf2e3dd060",
+      "name": "Download file1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "meyBa73VTfR8GFFz",
+          "name": "Google Drive account 7"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1376,
+        368
+      ],
+      "id": "a9fe4e38-7959-42e1-bdf2-c4a5a6d73517",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "zyTgHlGJwukneyll",
+          "name": "word"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer questions with a vector store": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinecone Vector Store1": {
+      "ai_vectorStore": [
+        [
+          {
+            "node": "Answer questions with a vector store",
+            "type": "ai_vectorStore",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Send a document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings HuggingFace Inference": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings HuggingFace Inference1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file1": {
+      "main": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Answer questions with a vector store",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e6dd9911-67bb-4f00-b8ef-2de6713f4117",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3f23133b2fbf3852cfde81005dcf61968ba1773aa695a950890e161f739dcc14"
+  },
+  "id": "xjhH5y2rwb95zcEv",
+  "tags": []
+}
